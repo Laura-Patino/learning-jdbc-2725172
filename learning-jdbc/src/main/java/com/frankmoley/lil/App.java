@@ -3,8 +3,11 @@ package com.frankmoley.lil;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
+import com.frankmoley.lil.data.dao.CustomerDao;
 import com.frankmoley.lil.data.dao.ServiceDao;
+import com.frankmoley.lil.data.entity.Customer;
 import com.frankmoley.lil.data.entity.Service;
 
 /**
@@ -16,10 +19,11 @@ public class App {
         ServiceDao serviceDao = new ServiceDao();
 
         List<Service> services = serviceDao.getAll();
-        System.out.println("**** SERVICES ****");
+        System.out.println("-------- SERVICES --------");
         System.out.println("\n*** GET_ALL ***");
         services.forEach(System.out::println);
 
+        //potrebbe non essere reistituito alcun "service" -> usiamo Optional
         Optional<Service> service = serviceDao.getOne(services.get(0).getServiceId());
         System.out.println("\n*** GET ONE ***\n" + service.get());
 
@@ -35,9 +39,29 @@ public class App {
         
         serviceDao.delete(newService.getServiceId());
         System.out.println("\n*** DELETE ***\n");
+
+
+        // ----TABELLA CUSTOMERS wisdom.customers
+        CustomerDao customerDao = new CustomerDao();
+        System.out.println("\n--------- CUSTOMERS ---------");
+        System.out.println("***** GET_ALL() *****");
+        List<Customer> customers = customerDao.getAll();
+        customers.forEach(System.out::println);
+
+        System.out.println("\n***** GET_ONE() *****");
+        UUID firstCustomerID = customers.get(0).getCustomerId();
+        System.out.println("ID user: " + firstCustomerID);
+        Optional<Customer> customer = customerDao.getOne(firstCustomerID);
+        System.out.println(customer.get()); //customer oggetto Optional -> per ottenere il valore
         
+        System.out.println("***** CREATE() *****");
+        //TODO
+
+        System.out.println("***** UPDATE() *****");
+        //TODO
+
+        System.out.println("***** DELETE() *****");
+        //TODO
     }
 
-    //----TABELLA CUSTOMERS wisdom.customers
-    
 }

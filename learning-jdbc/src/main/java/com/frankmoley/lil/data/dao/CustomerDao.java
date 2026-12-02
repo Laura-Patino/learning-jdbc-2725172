@@ -1,6 +1,7 @@
 package com.frankmoley.lil.data.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -18,8 +19,12 @@ public class CustomerDao implements Dao<Customer, UUID> {
 
   //QUERIES
   private static final String GET_ALL = "select * from wisdom.customers";
+  private static final String GET_BY_ID = "select * from wisdom.customers where customer_id = ?";
+  private static final String CREATE = "insert into wisdom.customers (customer_id, first_name, last_name, email, phone, address) VALUES (?, ?, ?, ?, ?, ?)";
+  private static final String UPDATE = "";
+  private static final String DELETE = "";
 
-  //LETTURA TABELLA. serve a tradurre le righe del database in oggetti Java. 
+  //Metodo processResultSet() serve a tradurre le righe del database in oggetti Java. 
   // È il "ponte" tra il mondo relazionale (tabelle, righe, colonne) e il mondo aoggetti (classi, istanze). 
   private List<Customer> processResultSet(ResultSet rs) throws SQLException {
     List<Customer> customers = new ArrayList<>();
@@ -41,7 +46,11 @@ public class CustomerDao implements Dao<Customer, UUID> {
   //Implementazione dei metodi della interfaccia Dao per la tabella Customer
   @Override 
   public List<Customer> getAll() {
+    // Solo richiesta di tutti i dati: 
+    // - inizializzo la connessione
+    // - creazione dello statement (richiesta della query)
     List<Customer> customers = new ArrayList<>();
+
     Connection connection = DatabaseUtils.getConnection();
 
     try(Statement statement = connection.createStatement()) {
@@ -54,13 +63,41 @@ public class CustomerDao implements Dao<Customer, UUID> {
     return customers;
   }
 
-  @Override 
-  public Customer create(Customer entity) {
-    return null;
+  @Override
+  public Optional<Customer> getOne(UUID id) {
+    // Devo richiedere dei dati in base all'input ID
+    // - inizializzo la connessione
+    // - preparazione dello statement con la query (PreparedStatement)
+    // - sostituzione dei valori ? con gli input -> setObject(parameterIndex, input)
+    Connection connection = DatabaseUtils.getConnection();
+    try (PreparedStatement statement = connection.prepareStatement(GET_BY_ID)) {
+      //settiamo il valore di '?' con l'id (il primo simbolo è in posizione 1)
+      statement.setObject(1, id);
+      ResultSet rs = statement.executeQuery(); //per PreparedStatement è vuoto executeQuery()
+      
+      List<Customer> customers = this.processResultSet(rs);
+      if (customers.isEmpty()) {
+        return Optional.empty();
+      }
+      return Optional.of(customers.get(0));
+    } catch (SQLException e) {
+      DatabaseUtils.handleSqlException("CustomerDAO.getOne", e, LOGGER);
+    }
+    return Optional.empty();
   }
 
   @Override 
-  public Optional<Customer> getOne(UUID id){
+  public Customer create(Customer entity) {
+    //inizializzazione connessione
+    // - preparedstatement?
+    UUID newCustomerId = UUID.randomUUID();
+    Connection connection = DatabaseUtils.getConnection();
+    try {
+      connection.setAutoCommit(false);
+      // TODO
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
     return null;
   }
 
