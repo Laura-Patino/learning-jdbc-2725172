@@ -94,11 +94,34 @@ public class CustomerDao implements Dao<Customer, UUID> {
     Connection connection = DatabaseUtils.getConnection();
     try {
       connection.setAutoCommit(false);
-      // TODO
-    } catch (Exception e) {
-      // TODO: handle exception
+      PreparedStatement statement = connection.prepareStatement(CREATE);
+      //customer_id, first_name, last_name, email, phone, address
+      statement.setObject(1, newCustomerId);
+      statement.setString(2, entity.getFirstName());
+      statement.setString(3, entity.getLastName());
+      statement.setString(4, entity.getEmail());
+      statement.setString(5, entity.getPhone());
+      statement.setString(6, entity.getAddress());
+      statement.execute();
+      connection.commit(); //usato solo se setAutoCommit = false
+      statement.close();
+    } catch (SQLException e) {
+      try {
+        connection.rollback(); //usato quando autoCommit = false
+      } catch (SQLException sqle) {
+        //lancia un eccezione a livello di rollback (e ferma l'esecuzione)
+        DatabaseUtils.handleSqlException("CustomerDao.create.rollback", sqle, LOGGER);
+      }
+      // lancia un eccezione a livello di create
+      DatabaseUtils.handleSqlException("CustomerDao.create", e, LOGGER);
     }
-    return null;
+    // Verifico la presenza del nuovo customer
+    // --> Richiamo il customer con il metodo definito prima getOne(IDnewUser)
+    Optional<Customer> customer = this.getOne(newCustomerId);
+    if (!customer.isPresent()) { //controllo se Optional ha un ogetto Customer o meno
+      return null;
+    }
+    return customer.get(); //ottengo l'oggetto Customer da Optional
   }
 
   @Override 

@@ -55,7 +55,14 @@ public class App {
         System.out.println(customer.get()); //customer oggetto Optional -> per ottenere il valore
         
         System.out.println("***** CREATE() *****");
-        //TODO
+        Customer newCustomer = new Customer(); 
+        newCustomer.setFirstName("Mario");
+        newCustomer.setLastName("Rossi");
+        newCustomer.setEmail("Mario@io.com");
+        newCustomer.setPhone("333333330");
+        newCustomer.setAddress("Italy");
+        newCustomer = customerDao.create(newCustomer);
+        System.out.println("Nuovo customer: " + newCustomer);
 
         System.out.println("***** UPDATE() *****");
         //TODO
