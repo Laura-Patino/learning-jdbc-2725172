@@ -21,8 +21,8 @@ public class CustomerDao implements Dao<Customer, UUID> {
   private static final String GET_ALL = "select * from wisdom.customers";
   private static final String GET_BY_ID = "select * from wisdom.customers where customer_id = ?";
   private static final String CREATE = "insert into wisdom.customers (customer_id, first_name, last_name, email, phone, address) VALUES (?, ?, ?, ?, ?, ?)";
-  private static final String UPDATE = "";
-  private static final String DELETE = "";
+  private static final String UPDATE = "update wisdom.customers set first_name = ?, last_name = ?, email = ?, phone = ?, address = ? where customer_id = ?";
+  private static final String DELETE = "delete from wisdom.customers where customer_id = ?";
 
   //Metodo processResultSet() serve a tradurre le righe del database in oggetti Java. 
   // È il "ponte" tra il mondo relazionale (tabelle, righe, colonne) e il mondo aoggetti (classi, istanze). 
@@ -126,13 +126,49 @@ public class CustomerDao implements Dao<Customer, UUID> {
 
   @Override 
   public Customer update(Customer entity) {
-    //TODO
-    return null;
+    Connection connection = DatabaseUtils.getConnection();
+    try {
+      //Di default ogni query viene eseguita e salvata subito nel database. Se voglio fare più query e salvarle tutte insieme, devo disattivare l'autoCommit
+      connection.setAutoCommit(false); 
+      PreparedStatement statement = connection.prepareStatement(UPDATE);
+      statement.setString(1, entity.getFirstName());
+      statement.setString(2, entity.getLastName());
+      statement.setString(3, entity.getEmail());
+      statement.setString(4, entity.getPhone());
+      statement.setString(5, entity.getAddress());
+      statement.execute();
+      connection.commit();
+      statement.close();
+    } catch (SQLException e) {
+      try {
+        connection.rollback();
+      } catch (SQLException sqle) {
+        DatabaseUtils.handleSqlException("CustomerDao.update.rollback", sqle, LOGGER);
+      }
+      DatabaseUtils.handleSqlException("CustomerDao.update", e, LOGGER);
+    }
+    // restituisco il customer con i dati aggiornati (richiamando il metodo getOne(idCustomer))
+    return this.getOne(entity.getCustomerId()).get();
   }
 
   @Override 
   public void delete(UUID id){
-
+    Connection connection = DatabaseUtils.getConnection();
+    try {
+      connection.setAutoCommit(false);
+      PreparedStatement statement = connection.prepareStatement(DELETE);
+      statement.setObject(1, id);
+      statement.executeUpdate(); 
+      connection.commit();
+      statement.close();
+    } catch (SQLException e) {
+      try {
+        connection.rollback();
+      } catch (SQLException sqlerr) {
+        DatabaseUtils.handleSqlException("CustomerDao.delete.rollback", sqlerr, LOGGER);
+      }
+      DatabaseUtils.handleSqlException("CustomerDao.delete", e, LOGGER);
+    }
   }
 
 }

@@ -65,10 +65,13 @@ public class App {
         System.out.println("Nuovo customer: " + newCustomer);
 
         System.out.println("***** UPDATE() *****");
-        //TODO
+        newCustomer.setEmail("cambio@email.com");
+        newCustomer = customerDao.update(newCustomer);
+        System.out.println("Email di Customer aggiornato: " + newCustomer);
 
         System.out.println("***** DELETE() *****");
-        //TODO
+        customerDao.delete(newCustomer.getCustomerId());
+        System.out.println("Eliminato customer con ID: " + newCustomer.getCustomerId());
     }
 
 }
