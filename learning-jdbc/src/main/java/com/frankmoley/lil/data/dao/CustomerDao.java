@@ -136,7 +136,7 @@ public class CustomerDao implements Dao<Customer, UUID> {
       statement.setString(3, entity.getEmail());
       statement.setString(4, entity.getPhone());
       statement.setString(5, entity.getAddress());
-      statement.setObject(6, entity.getCustomerId());
+      statement.setObject(6, entity.getCustomerId()); //where id = ?
       statement.execute();
       connection.commit();
       statement.close();
