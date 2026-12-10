@@ -56,11 +56,11 @@ public class App {
         
         System.out.println("***** CREATE() *****");
         Customer newCustomer = new Customer(); 
-        newCustomer.setFirstName("Mario");
-        newCustomer.setLastName("Rossi");
-        newCustomer.setEmail("Mario@io.com");
-        newCustomer.setPhone("333333330");
-        newCustomer.setAddress("Italy");
+        newCustomer.setFirstName("Laura");
+        newCustomer.setLastName("Neri");
+        newCustomer.setEmail("laura@io.com");
+        newCustomer.setPhone("377338920");
+        newCustomer.setAddress("Peru");
         newCustomer = customerDao.create(newCustomer);
         System.out.println("Nuovo customer: " + newCustomer);
 
@@ -71,7 +71,7 @@ public class App {
 
         System.out.println("***** DELETE() *****");
         customerDao.delete(newCustomer.getCustomerId());
-        System.out.println("Eliminato customer con ID: " + newCustomer.getCustomerId());
+        System.out.println("Eliminato customer " + newCustomer.getFirstName() + " con ID: " + newCustomer.getCustomerId());
     }
 
 }
