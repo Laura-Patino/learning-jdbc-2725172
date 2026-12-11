@@ -20,16 +20,10 @@ public class App {
         System.out.println("\n*** GET_ALL ***");
         services.forEach(System.out::println);
 
-<<<<<<< HEAD
-        Optional<Service> service = serviceDao.getOne(services.get(0).getServiceId());
-        System.out.println("\n*** GET ONE ***\n" + service.get());
-        
-=======
         //potrebbe non essere reistituito alcun "service" -> usiamo Optional
         Optional<Service> service = serviceDao.getOne(services.get(0).getServiceId());
         System.out.println("\n*** GET ONE ***\n" + service.get());
 
->>>>>>> 02_10
         Service newService = new Service();
         newService.setName("FooBarBaz" + System.currentTimeMillis());
         newService.setPrice(new BigDecimal(4.35));

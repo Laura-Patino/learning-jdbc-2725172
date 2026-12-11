@@ -6,10 +6,7 @@ import java.sql.SQLException;
 import java.util.logging.Logger;
 
 public class DatabaseUtils {
-<<<<<<< HEAD
   //correzione nome del host: non è localhost, ma db 
-=======
->>>>>>> 02_10
   private static final String URL = "jdbc:postgresql://db:5432/localdb";
   private static final String USERNAME = "localdbuser";
   private static final String PASSWORD = "P@ssw0rd!";

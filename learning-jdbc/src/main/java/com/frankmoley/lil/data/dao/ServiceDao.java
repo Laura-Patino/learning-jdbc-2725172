@@ -61,10 +61,6 @@ public class ServiceDao implements Dao<Service, UUID> {
 
   @Override
   public void delete(UUID id) {
-<<<<<<< HEAD
-    // TODO Auto-generated method stub
-
-=======
     Connection connection = DatabaseUtils.getConnection();
     try{
       connection.setAutoCommit(false);
@@ -82,7 +78,6 @@ public class ServiceDao implements Dao<Service, UUID> {
       DatabaseUtils.handleSqlException("ServiceDao.delete", e, LOGGER);
     }
     
->>>>>>> 02_10
   }
 
   @Override
