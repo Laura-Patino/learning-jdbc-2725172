@@ -173,7 +173,9 @@ INSERT INTO wisdom.customers (customer_id, first_name, last_name, email, phone, 
 INSERT INTO wisdom.customers (customer_id, first_name, last_name, email, phone, address) VALUES(gen_random_uuid(),'Kamal','Newton','turpis@loremvehicula.com','(704) 685-9968','718 Lakewood Parkway, Appleton, WI 54915');
 INSERT INTO wisdom.customers (customer_id, first_name, last_name, email, phone, address) VALUES(gen_random_uuid(),'Quentin','Marshall','velit@Pellentesquehabitantmorbi.org','(203) 755-9348','100 Bunting Drive, Washington, DC 20557');
 
-
+-- Funzione PostgreSQL createproduct(...)
+-- inserisce un nuovo prodotto nella tabella wisdom.products
+-- e resituisce l'UUID appena generato
 CREATE OR REPLACE FUNCTION createproduct(
   product_name VARCHAR, 
   product_price NUMERIC, 
