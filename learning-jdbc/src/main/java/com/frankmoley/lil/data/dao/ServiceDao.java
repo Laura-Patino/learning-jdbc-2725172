@@ -22,6 +22,8 @@ public class ServiceDao implements Dao<Service, UUID>{
   private static final String CREATE = "insert into wisdom.services (service_id, name, price) values (?,?,?)";
   private static final String UPDATE = "update wisdom.services set name = ?, price = ? where service_id = ?";
   private static final String DELETE = "delete from wisdom.services where service_id = ?";
+  //ordinamento e limite dei risultati
+  private static final String GET_ALL_LIMIT = "select service_id, name, price from wisdom.services order by name limit ?";
 
   @Override
   public Service create(Service entity) {
@@ -123,6 +125,22 @@ public class ServiceDao implements Dao<Service, UUID>{
       DatabaseUtils.handleSqlException("ServiceDao.update", e, LOGGER);
     }
     return this.getOne(entity.getServiceId()).get();
+  }
+  
+  //Gestione query con ordinamento e limit
+  public List<Service> getAllOrderedLimit(int limit) {
+    List<Service> services = new ArrayList<>();
+    Connection connection = DatabaseUtils.getConnection();
+    try(PreparedStatement statement = connection.prepareStatement(GET_ALL_LIMIT)) {
+      statement.setInt(1, limit);
+      ResultSet rs = statement.executeQuery();
+      services = this.processResultSet(rs);
+      rs.close();
+      //connection.commit();
+    } catch (SQLException e) {
+      DatabaseUtils.handleSqlException("ServiceDao.getAllLimit", e, LOGGER);
+    }
+    return services;
   }
 
   private List<Service> processResultSet(ResultSet rs) throws SQLException{

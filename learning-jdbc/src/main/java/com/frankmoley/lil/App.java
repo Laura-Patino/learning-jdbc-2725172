@@ -59,5 +59,10 @@ public class App {
         SimpleProductDao spdao = new SimpleProductDao();
         UUID productId = spdao.createProduct("foobarbaz" + System.currentTimeMillis(), new BigDecimal(45.67), "Jaloo");
         System.out.println(productId);
+
+        // Gestione chiamata query per ottenere services ordinati e fino ad un certo numero di risultati
+        System.out.println("******** GET ALL ORDERED AND LIMIT *******");
+        serviceDao.getAllOrderedLimit(2).forEach(System.out::println);
+
     }
 }
