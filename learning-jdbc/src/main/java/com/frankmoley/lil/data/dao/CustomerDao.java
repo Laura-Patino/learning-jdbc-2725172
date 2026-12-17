@@ -11,6 +11,8 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.logging.Logger;
 
+import javax.xml.crypto.Data;
+
 import com.frankmoley.lil.data.entity.Customer;
 import com.frankmoley.lil.data.util.DatabaseUtils;
 
@@ -21,6 +23,24 @@ public class CustomerDao implements Dao<Customer, UUID>{
   private static final String CREATE = "insert into wisdom.customers (customer_id, first_name, last_name, email, phone, address) VALUES (?, ?, ?, ?, ?, ?)";
   private static final String UPDATE = "update wisdom.customers set first_name = ?, last_name = ?, email = ?, phone = ?, address = ? where customer_id = ?";
   private static final String DELETE = "delete from wisdom.customers where customer_id = ?";
+  // aggiunta per il Paging, riduce il payload quando ottieniamo la risposta per i nostri utenti
+  private static final String GET_ALL_PAGED = "select customer_id,first_name, last_name, email, phone, address from wisdom.customers order by first_name, last_name LIMIT ? OFFSET ?";
+
+  public List<Customer> getAllPaged(int pageNumber, int limit) {
+    List<Customer> customers = new ArrayList<>();
+    Connection connection = DatabaseUtils.getConnection();
+    int offset = (pageNumber - 1) * limit;
+    try (PreparedStatement statement = connection.prepareStatement(GET_ALL_PAGED)) {
+      statement.setInt(1, limit); // limit quanti risultati per ogni chiamata. Es. 10
+      statement.setInt(2, offset); //indice dal quale partire a prendere i risultati: 0 [risultati 0-9], 10 [risultati 10-19], 20...
+      ResultSet rs = statement.executeQuery();
+      customers = this.processResultSet(rs);
+      rs.close();
+    } catch (SQLException e) {
+      DatabaseUtils.handleSqlException("CustomerDao.getAllPaged", e, LOGGER);
+    }
+    return customers;
+  }
 
   @Override
   public Customer create(Customer entity) {
