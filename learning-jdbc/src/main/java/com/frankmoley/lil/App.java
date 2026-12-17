@@ -3,14 +3,17 @@ package com.frankmoley.lil;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import com.frankmoley.lil.data.dao.CustomerDao;
 import com.frankmoley.lil.data.dao.ServiceDao;
+import com.frankmoley.lil.data.dao.SimpleProductDAO;
 import com.frankmoley.lil.data.entity.Customer;
 import com.frankmoley.lil.data.entity.Service;
 
 /**
- * Hello world!
+ * Per provare le chiamate fare RUN.
+ * Per avviare il terminale psql: psql -U $POSTGRES_USER -d $POSTGRES_DB -h db
  */
 public class App {
     public static void main(String[] args) {
@@ -52,5 +55,14 @@ public class App {
         System.out.println("\n*** UPDATE ***\n" + newCustomer);
         customerDao.delete(newCustomer.getCustomerId());
         System.out.println("\n*** DELETE ***\n");
+
+        System.out.println("\n****** SIMPLE PRODUCT METHOD ******");
+        SimpleProductDAO spdao = new SimpleProductDAO();
+        // vendorName deve esistere, così da prenderne l'id
+        UUID productId = spdao.createProduct("ProdottoLaura"+ System.currentTimeMillis(), new BigDecimal(45.67), "Jaloo"); 
+        System.out.println(productId);
+        // Verificarne il corretto inserimento, da terminale: 
+        // localdb=# select * from wisdom.products where product_id='74cccb98-7621-4044-bc3c-919a16d4fff3'
+        
     }
 }
